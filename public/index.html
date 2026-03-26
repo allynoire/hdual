@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>HyperDual</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous">
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.4/font/bootstrap-icons.min.css">
+    <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+    <link href="./style.css" rel="stylesheet" type="text/css" media="all">
+    <script src="index.js" type="module"></script>
+  </head>
+  <body class="page-layout" rv-class-split="showSplit">
+
+    <div class="sidebar-content p-3">
+      <div class="mb-2">
+        <ul class="nav nav-pills nav-fill gap-2">
+          <li class="nav-item">
+            <a
+              class="nav-link active"
+              data-bs-toggle="pill"
+              data-bs-target="#tab-home">
+              <i class="bi bi-house-fill"></i>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-bs-toggle="pill"
+              data-bs-target="#tab-edit">
+              <i class="bi bi-pencil-fill"></i>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              data-bs-toggle="pill"
+              data-bs-target="#tab-wythoff">
+              <i class="bi bi-pentagon-fill"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tab-content">
+
+        <!-- Home Tab -->
+        <div class="tab-pane fade active show" id="tab-home">
+
+          <div class="d-flex flex-column gap-3">
+
+            <div>
+              <h3>Home</h3>
+              <p>Welcome! This is HyperDual, an interactive geometry software to explore hyperbolic geometry. </p>
+              <p>For an introduction into hyperbolic geometry visit the <a target="_blank" rel="noopener noreferrer" rv-href="docs_url">online documentation</a>.</p>
+            </div>
+
+            <fieldset>
+              <legend>View</legend>
+              <div class="row gap-2">
+                <div class="col">
+                  <div class="form-label">Main View</div>
+                  <div
+                    class="btn-group btn-group-sm"
+                    rv-on-input="setMainView">
+                    <input
+                      type="radio"
+                      class="btn-check"
+                      name="vbtn-main-radio"
+                      id="vbtn-main-euclidean"
+                      autocomplete="off"
+                      value="euclidean">
+                    <label
+                      class="btn btn-outline-primary"
+                      for="vbtn-main-euclidean">
+                      Euclidean Plane
+                    </label>
+                    <input
+                      type="radio"
+                      class="btn-check"
+                      name="vbtn-main-radio"
+                      id="vbtn-main-halfplane"
+                      autocomplete="off"
+                      value="halfplane">
+                    <label
+                      class="btn btn-outline-primary"
+                      for="vbtn-main-halfplane">
+                      Halfplane Model
+                    </label>
+                    <input
+                      type="radio"
+                      class="btn-check"
+                      name="vbtn-main-radio"
+                      id="vbtn-main-disk"
+                      checked
+                      value="disk">
+                    <label
+                      class="btn btn-outline-primary"
+                      for="vbtn-main-disk">
+                      Disk Model
+                    </label>
+                  </div>
+                </div>
+                <div class="col compact-hidden">
+                  <div class="form-check form-switch mb-2">
+                    <input
+                      type="checkbox"
+                      class="form-check-input"
+                      rv-checked="showSplit" />
+                    <span class="form-check-label">Split View</span>
+                  </div>
+                  <div
+                    class="btn-group btn-group-sm"
+                    rv-hide="showSplit | not"
+                    rv-on-input="setSplitView">
+                    <input
+                      type="radio"
+                      class="btn-check"
+                      name="vbtn-split-radio"
+                      id="vbtn-split-euclidean"
+                      autocomplete="off"
+                      checked
+                      value="euclidean">
+                    <label
+                      class="btn btn-outline-primary"
+                      for="vbtn-split-euclidean">
+                      Euclidean Plane
+                    </label>
+                    <input
+                      type="radio"
+                      class="btn-check"
+                      name="vbtn-split-radio"
+                      id="vbtn-split-halfplane"
+                      autocomplete="off"
+                      value="halfplane">
+                    <label
+                      class="btn btn-outline-primary"
+                      for="vbtn-split-halfplane">
+                      Halfplane Model
+                    </label>
+                    <input
+                      type="radio"
+                      class="btn-check"
+                      name="vbtn-split-radio"
+                      id="vbtn-split-disk"
+                      value="disk">
+                    <label
+                      class="btn btn-outline-primary"
+                      for="vbtn-split-disk">
+                      Disk Model
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Grid</legend>
+              <div class="row">
+                <div class="col">
+                  <label class="form-label">Angle Divisions</label>
+                  <input
+                    type="number"
+                    class="form-control form-control-sm"
+                    step="1"
+                    min="0"
+                    rv-value="scene.grid.angleDivisions | locale" />
+                </div>
+                <div class="col">
+                  <label class="form-label">Distance Divisions</label>
+                  <input
+                    type="number"
+                    class="form-control form-control-sm"
+                    step="0.1"
+                    min="0"
+                    rv-value="scene.grid.distanceDivisions | locale" />
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Transform</legend>
+              <div>
+                <span class="form-label">Translation</span>
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text">&theta;</span>
+                  <input
+                    type="number"
+                    class="form-control"
+                    step="10"
+                    rv-value="scene.translation.theta | deg | locale" />
+                  <span class="input-group-text">r</span>
+                  <input
+                    type="number"
+                    class="form-control"
+                    step="0.1"
+                    min="0"
+                    rv-value="scene.translation.radius | locale" />
+                  <button 
+                    type="button" 
+                    class="btn btn-outline-secondary" 
+                    rv-on-click="scene.resetTransformCommand">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                  </button>  
+                </div>
+                <span class="form-text">Moves the origin of the plane to the specified point.</span>
+              </div>
+            </fieldset>
+          
+          </div>
+        </div>
+
+        <!-- Edit Tab -->
+        <div class="tab-pane fade" id="tab-edit">
+
+          <div class="d-flex flex-column gap-2">
+
+            <div>
+              <h3>Constructions</h3>
+              <p>Add new elements to the scene or edit existing ones.</p>
+            
+              <div class="d-flex gap-2">
+                <button
+                  rv-on-click="scene.addPointCommand"
+                  class="btn btn-sm btn-outline-primary">
+                  <i class="bi bi-plus-lg"></i>
+                  Point
+                </button>
+                <button
+                  rv-on-click="scene.addGeodesicCommand"
+                  class="btn btn-outline-primary btn-sm">
+                  <i class="bi bi-plus-lg"></i>
+                  Geodesic
+                </button>
+                <button
+                  rv-on-click="scene.addSegmentCommand"
+                  class="btn btn-outline-primary btn-sm">
+                  <i class="bi bi-plus-lg"></i>
+                  Segment
+                </button>
+
+              </div>
+
+              <button
+                rv-on-click="scene.clearCommand"
+                class="btn btn-danger btn-sm mt-3 w-100">
+                <i class="bi bi-trash3"></i>
+                Clear Scene
+              </button>
+            
+            </div>
+
+
+            <div>
+              <ul class="list-group list-group-flush" style="margin: 0px -16px;;">
+                <li
+                  class="list-group-item"
+                  rv-class-selected="it | is scene.selection"
+                  rv-each-it="scene.getUserObjects | watch scene.sceneObjects">
+
+                  <div>
+
+                    <div class="d-flex justify-content-between align-items-start">
+
+                      <span rv-if="it.typename | is 'point'">Point</span>
+                      <span rv-if="it.typename | is 'geodesic'">Geodesic</span>
+               
+                      <button type="button" class="ms-auto btn btn-sm" rv-on-click="it.toggleVisibilityCommand">
+                        <i rv-if="it.isVisible" class="bi bi-eye"></i>
+                        <i rv-if="it.isVisible | not" class="bi bi-eye-slash"></i>
+                      </button>
+                      <button type="button" class="btn btn-sm" rv-on-click="it.removeCommand">
+                        <i class="bi bi-trash3 text-danger"></i>
+                      </button>
+                    </div>
+
+                    <div rv-if="it.typename | is 'point'">
+                      <div class="input-group input-group-sm">
+                        <span class="input-group-text">&theta;</span>
+                        <input
+                          type="number"
+                          class="form-control"
+                          rv-step="scene.grid.getThetaStep | deg | watch scene.grid.angleDivisions"
+                          rv-value="it.theta | deg | locale" />
+                        <span class="input-group-text">r</span>
+                        <input
+                          type="number"
+                          class="form-control"
+                          rv-step="scene.grid.getRadiusStep | watch scene.grid.distanceDivisions"
+                          rv-value="it.radius | locale" />
+                      </div>
+                    </div>
+
+
+                  </div>
+
+
+                </li>
+              </ul>
+            </div>
+            
+
+          </div>
+          
+        </div>
+
+        <!-- Wythoff Tab -->
+        <div class="tab-pane fade" id="tab-wythoff">
+
+          <div class="d-flex flex-column gap-3">
+
+            <div>
+              <h3>Tesselation</h3>
+              <p>
+                The following parameters allow you to tessellate the plane.
+              </p>
+              <div class="form-check form-switch">
+                <input
+                  type="checkbox"
+                  class="form-check-input"
+                  rv-checked="scene.wythoff.isVisible" />
+                <span class="form-check-label">Enable Tessellation</span>
+              </div>
+            </div>
+
+
+            <fieldset>
+              <legend>Display</legend>
+
+              <div class="form-check">
+                <input
+                  type="checkbox"
+                  class="form-check-input"
+                  rv-disabled="scene.wythoff.isVisible | not"
+                  rv-checked="scene.wythoff.showOutline" />
+                <span class="form-check-label">Show Edges & Vertices</span>
+              </div>
+              <div class="form-check">
+                <input
+                  type="checkbox"
+                  class="form-check-input"
+                  rv-disabled="scene.wythoff.isVisible | not"
+                  rv-checked="scene.wythoff.showParity" />
+                <span class="form-check-label">Show Triangle Tiles</span>
+              </div>
+            </fieldset>
+            
+            
+            <fieldset>
+              <legend>Tessellation</legend>
+
+              <div class="row gap-2 row-cols-1">
+                
+                <div class="col">
+                  <span class="form-label">Wythoff-Symbol</span>
+                  <div class="input-group input-group-sm">
+                    <span class="input-group-text">p</span>
+                    <input
+                      type="number"
+                      class="form-control"
+                      min="2"
+                      max="32"
+                      rv-disabled="scene.wythoff.isVisible | not"
+                      rv-value="scene.wythoff.p" />
+                    <span class="input-group-text">q</span>
+                    <input
+                      type="number"
+                      class="form-control"
+                      min="2"
+                      max="32"
+                      rv-disabled="scene.wythoff.isVisible | not"
+                      rv-value="scene.wythoff.q" />
+                    <span class="input-group-text">r</span>
+                    <input
+                      type="number"
+                      class="form-control"
+                      min="2"
+                      max="32"
+                      rv-disabled="scene.wythoff.isVisible | not"
+                      rv-value="scene.wythoff.r" />
+                  </div>
+                  <span class="form-text">The Wythoff-Symbol defines the angles of a triangle, that is used to tessallate the plane.</span>
+                </div>
+              
+                <div class="col">
+                  <label class="form-label">Angle Sum</label>
+                  <input
+                    readonly
+                    type="number"
+                    class="form-control form-control-sm"
+                    rv-value="scene.wythoff.getAngleSum | deg | locale | watch scene.wythoff.p scene.wythoff.q scene.wythoff.r">
+                  <span class="form-text">The tessellation will be hyperbolic if the angle sum of the triangle is less than 180°.</span>
+                </div>
+              
+                <div class="col">
+                  <span class="form-label">Generator Point</span>
+                  <div class="input-group input-group-sm">
+                    <span class="input-group-text">&theta;</span>
+                    <input
+                      type="number"
+                      class="form-control"
+                      rv-disabled="scene.wythoff.isVisible | not"
+                      rv-value="scene.wythoff.gen.theta | deg | locale" />
+                    <span class="input-group-text">r</span>
+                    <input
+                      type="number"
+                      class="form-control"
+                      min="0"
+                      rv-disabled="scene.wythoff.isVisible | not"
+                      rv-value="scene.wythoff.gen.radius | locale" />
+                  </div>
+                  <span class="form-text">This point generates the vertices of the tessellation by reflecting it on the edges of the triangle.</span>
+                </div>
+
+                <div class="col">
+                  <label for="iterations" class="form-label">Iterations: 
+                    <span>{ scene.wythoff.iterations }</span> 
+                  </label>
+                  <input 
+                    type="range" 
+                    id="iterations"
+                    class="form-range" 
+                    min="1" max="32" 
+                    rv-value="scene.wythoff.iterations" 
+                    rv-disabled="scene.wythoff.isVisible | not">
+                  <span class="form-text">The number times the triangle is reflected to tile the plane.</span>
+                </div>
+
+                <div class="col">
+                  <div class="dropdown">
+                    <button 
+                      type="button"
+                      class="btn btn-primary dropdown-toggle"
+                      rv-disabled="scene.wythoff.isVisible | not"
+                      data-bs-toggle="dropdown">
+                      Apply Preset 
+                      <ul class="dropdown-menu" rv-on-click="applyTessellation">
+                          <li rv-each-it="presets">
+                            <a class="dropdown-item" href="#" rv-data-key="it.key">{ it.label }</a>
+                          </li>
+                      </ul>
+                    </button> 
+                  </div>
+                </div>
+
+              </div>
+                            
+            </fieldset>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="primary-content">
+      <div class="position-absolute p-3" rv-if="scene.construction">
+        <div
+          class="alert alert-warning alert-dismissible fade show"
+          role="alert">
+          <strong>Construction.</strong>
+          { scene.construction.hint | watch scene.construction.step }
+          <button
+            type="button"
+            class="btn-close btn-sm"
+            rv-on-click="scene.cancelConstructionCommand">
+          </button>
+        </div>
+      </div>
+      <canvas
+        id="canvas-right"
+        rv-class-cursor-hand="scene.selection"
+        rv-class-cursor-crosshair="scene.construction">
+      </canvas>
+    </div>
+
+    <div class="secondary-content compact-hidden">
+      <canvas
+        id="canvas-left"
+        rv-class-cursor-hand="scene.selection"
+        rv-class-cursor-crosshair="scene.construction">
+      </canvas>
+    </div>
+
+  </body>
+</html>

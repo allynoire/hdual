@@ -1,0 +1,129 @@
+body, html {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+
+
+
+
+.sidebar-content {
+    z-index: 1;
+    grid-area: sidebar;
+    scrollbar-width: none;
+    overflow-y: scroll;
+    box-shadow: 0 0 1rem rgba(0, 0, 0, .25);
+}
+
+span.form-label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+legend {
+    
+    padding-bottom: 4px;
+    border-bottom: var(--bs-border-width) solid var(--bs-light-border-subtle);
+}
+
+.sidebar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    padding-bottom: 1rem;
+    /* border-bottom: var(--bs-border-width) solid var(--bs-light-border-subtle); */
+}
+
+.sidebar-item > h4 {
+    font-size: large;
+}
+
+.primary-content {
+    z-index: 0;
+    grid-area: primary;
+    display: inline-block;
+    overflow: hidden;
+}
+
+.secondary-content {
+    z-index: 0;
+    grid-area: secondary;
+    display: block;
+    overflow: hidden;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+}
+
+.page-layout {
+    display: grid;
+    grid-template-areas: 
+        "sidebar primary secondary";
+    grid-template-columns: 260px 1fr 0fr;
+    grid-template-rows: 1fr;
+}
+
+.page-layout.split {
+    grid-template-columns: 260px 1fr 1fr;
+}
+
+@media (aspect-ratio < 1.4) {
+    .page-layout {
+        grid-template-areas: 
+            "sidebar primary"
+            "sidebar secondary";
+        grid-template-columns: 260px 1fr;
+        grid-template-rows: 1fr 0fr;
+    }
+
+    .page-layout.split {
+        grid-template-columns: 260px 1fr;
+        grid-template-rows: 1fr 1fr;
+    }
+}
+
+@media (aspect-ratio < 0.7) {
+    .page-layout, .page-layout.split {
+        grid-template-areas: 
+            "primary"
+            "sidebar";
+        grid-template-columns: auto;
+        grid-template-rows: auto 40%
+    }
+
+    .sidebar-content {
+        z-index: 10;
+        border-radius: 8px;
+        /* border-top: var(--bs-border-width) solid var(--bs-light-border-subtle); */
+    }
+
+    .compact-hidden {
+        display: none;
+    }
+}
+
+input[type=checkbox].eye {
+    border: none;
+    background-color: transparent;
+    background-image: url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/icons/eye-slash.svg');
+}
+
+input[type=checkbox].eye:checked {
+    background-image: url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/icons/eye.svg');
+}
+
+.cursor-hand {
+    cursor:grab;
+}
+
+.cursor-crosshair {
+    cursor:crosshair;
+}
