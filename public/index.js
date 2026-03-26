@@ -3,7 +3,7 @@ import { GeometryViewController } from './js/view.js';
 import tiny from './js/libs/tinybind.esm.js'
 import { toDeg, toRad } from './js/utility.js';
 
-const DOCS_URL = 'https://thesis-docs-b7b3f5.pages.ti.bfh.ch'
+const DOCS_URL = window.ENV.docs_url
 
 const scene = new GeometryScene();
 const presets = [
